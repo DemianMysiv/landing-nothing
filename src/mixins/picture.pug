@@ -1,0 +1,12 @@
+mixin picture(name, ext, alt, isLazy = true)
+  picture
+    source(type="image/avif" srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w` sizes="(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw")
+    source(type="image/webp" srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w` sizes="(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw")
+    img.work-card__img(
+      src=`/src/assets/images/${name}-800.${ext}`
+      alt=alt
+      width="800"
+      height="632"
+      loading=isLazy ? "lazy" : "eager"
+      decoding="async"
+    )&attributes(attributes)
