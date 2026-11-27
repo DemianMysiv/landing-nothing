@@ -1,0 +1,63 @@
+﻿// Breakpoints
+$breakpoints: (
+  'mobile': 320px,
+  'tablet': 744px,
+  'desktop': 1260px,
+);
+
+// Modular grid
+$grid-columns: (
+  'mobile': 2,
+  'tablet': 6,
+  'desktop': 12,
+);
+$grid-gutter: (
+  'mobile': 20px,
+  'tablet': 24px,
+  'desktop': 24px,
+);
+$grid-margin: (
+  'mobile': 20px,
+  'tablet': 72px,
+  'desktop': 120px,
+);
+$container-max-width: 1260px;
+$content-max-width: 1020px;
+
+// Colors
+$colors: (
+  'bg-page': #fff,
+  'bg-menu': #e5e6e8,
+  'bg-surface': #f8f8fa,
+  'text-primary': #292929,
+  'text-secondary': #7e7e83,
+  'text-inverse': #fff,
+  'btn-bg': #292929,
+  'btn-bg-hover': #f8f8fa,
+  'btn-bg-pressed': #111,
+  'btn-border-hover': #f0f1f4,
+  'input-border-hover': #d5d7de,
+  'input-border-focus': #292929,
+);
+
+// Typography
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Space Mono', monospace;
+$font-sizes: (
+  'xs': 12px,
+  'sm': 14px,
+  'base': 16px,
+  'md': 18px,
+  'lg': 22px,
+  'xl': 24px,
+  'h2-mobile': 32px,
+  'h2-tablet': 40px,
+  'h2-desktop': 48px,
+  'h1-mobile': 36px,
+  'h1-tablet': 48px,
+  'h1-desktop': 56px,
+);
+
+// Spacing & Radii
+$radius-sm: 8px;
+$transition-base: 0.3s ease;

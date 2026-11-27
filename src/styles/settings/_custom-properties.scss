@@ -1,0 +1,24 @@
+﻿@use 'sass:map';
+@use 'tokens' as *;
+
+:root {
+  --color-bg-page: #{map.get($colors, 'bg-page')};
+  --color-bg-menu: #{map.get($colors, 'bg-menu')};
+  --color-bg-surface: #{map.get($colors, 'bg-surface')};
+  --color-text-primary: #{map.get($colors, 'text-primary')};
+  --color-text-secondary: #{map.get($colors, 'text-secondary')};
+  --color-text-inverse: #{map.get($colors, 'text-inverse')};
+  --color-btn-bg: #{map.get($colors, 'btn-bg')};
+  --color-btn-bg-hover: #{map.get($colors, 'btn-bg-hover')};
+  --color-btn-bg-pressed: #{map.get($colors, 'btn-bg-pressed')};
+  --color-btn-border-hover: #{map.get($colors, 'btn-border-hover')};
+  --color-input-border-hover: #{map.get($colors, 'input-border-hover')};
+  --color-input-border-focus: #{map.get($colors, 'input-border-focus')};
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+  --radius-sm: #{$radius-sm};
+  --transition-base: #{$transition-base};
+  --grid-columns: #{map.get($grid-columns, 'mobile')};
+  --grid-gutter: #{map.get($grid-gutter, 'mobile')};
+  --grid-margin: #{map.get($grid-margin, 'mobile')};
+}
