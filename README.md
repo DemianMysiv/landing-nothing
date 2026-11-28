@@ -1,7 +1,7 @@
 ﻿# Nothing — Adaptive Landing Page (Lab 10)
 
-Фінальний проєкт з курсу веб-розробки (Варіант 2 — **Nothing**).  
-Стек: **Vite**, **Pug**, **SCSS**, **PostCSS (Autoprefixer)**, **Sharp**, **Prettier**, **Stylelint**, **Husky**.  
+Фінальний проєкт з курсу веб-розробки (Варіант 2 — **Nothing**).
+Стек: **Vite**, **Pug**, **SCSS**, **PostCSS (Autoprefixer)**, **Sharp**, **Prettier**, **Stylelint**, **Husky**.
 Архітектура стилів: **BEM + ITCSS** (без JavaScript та CSS-фреймворків).
 
 ## Модульна сітка (Figma `v2 Nothing`)
@@ -12,35 +12,54 @@
 | Tablet | 744px | 6 | 80px | 24px | 72px | 600px |
 | Desktop | 1260px (max) | 12 | 63px | 24px | 120px | 1020px |
 
+## Архітектура стилів (BEM + ITCSS)
+
+### Структура `src/styles/`
+
+1. `1-settings/` — дизайн-токени (SCSS-змінні, map-и брейкпоінтів і кольорів, CSS custom properties `:root`). Не генерує зайвого CSS.
+2. `2-tools/` — SCSS-міксини (`respond-to`) та функції.
+3. `3-generic/` — базове скидання стилів (`reset`, `box-sizing`).
+4. `4-elements/` — стилізація голих HTML-тегів (`html`, `h1–h4`, `a`, `img`) без класів.
+5. `5-objects/` — структурні об’єкти без візуального оформлення (`.o-container`, `.o-grid`).
+6. `6-components/` — ізольовані UI-компоненти за BEM (один блок — один SCSS-partial).
+7. `7-utilities/` — допоміжні класи з найвищим пріоритетом (`.u-visually-hidden`, `.u-text-center`), єдиний шар із дозволеним `!important`.
+
+### Правила іменування
+
+Використовується **BEM** у поєднанні з **ITCSS-префіксами**:
+- `o-` — об’єкти сітки та структури (`.o-container`, `.o-grid`);
+- `c-` — компоненти (`.c-product-card`, `.c-product-card__title`, `.c-button--full`);
+- `u-` — утиліти (`.u-visually-hidden`).
+
+Обмеження (контролюються через `.stylelintrc.json`):
+- заборонено `id` у селекторах (`selector-max-id: 0`);
+- максимальна вкладеність — 3 рівні (`max-nesting-depth: 3`);
+- заборонено `!important` скрізь, окрім `src/styles/7-utilities/`;
+- зовнішні відступи та позиціонування блоку задаються через мікс від батьківського блоку.
+
+### Порядок каскаду
+
+У `src/styles/main.scss` шари підключаються строго від `1-settings` до `7-utilities` за принципом «перевернутого трикутника»: зверху — найширша область дії та мінімальна специфічність (змінні, reset, теги), знизу — локальні компоненти та утиліти. Це гарантує передбачуване перевизначення стилів без конфліктів специфічності.
+
 ## БЕМ-декомпозиція сторінки
 
-- **`header`** — верхня панель та перший екран (Hero)
-  - `header__top`, `header__logo`, `header__actions`, `header__phone`, `header__burger`, `header__title`
-- **`menu`** — повноекранне навігаційне меню-оверлей (на чистому CSS)
-  - `menu__top`, `menu__close`, `menu__nav`, `menu__phone`, `menu__cta`
-- **`nav`** — список навігаційних посилань усередині меню
-  - `nav__list`, `nav__item`, `nav__link`
-- **`section`** — універсальна обгортка секції сторінки
-  - `section__title`, `section__content`
-- **`product-card`** — картка рекомендованого товару (`Phone (1)`, `Ear (2)`, `Ear (stick)`)
-  - `product-card__image`, `product-card__title`, `product-card__description`, `product-card__price`
-- **`category`** — блок категорії товарів (`Products`, `Audio`, `Accessories`) із двома фото
-  - `category__photos`, `category__photo`, `category__photo--wide`, `category__photo--square`, `category__title`
-- **`about`** — секція «About us» із повноширинним розділовим зображенням
-  - `about__banner`, `about__title`, `about__text`
-- **`contacts`** — секція «Contact us» (форма зворотного зв’язку + контактні дані)
-  - `contacts__form`, `contacts__info`, `contacts__label`, `contacts__value`
-- **`button`** — універсальна кнопка (перевикористовується в `View all` та `Send`)
-  - модифікатори станів та ширини: `button--full`
-- **`field`** — універсальне поле форми (текстовий інпут і багаторядкове поле)
-  - `field__input`, `field__input--textarea`
-
-## Структура стилів (ITCSS)
-
-1. `settings/` — дизайн-токени (SCSS-змінні, map-и, CSS custom properties `:root`)
-2. `tools/` — SCSS-міксини (медіазапити, сітка, ховери) та функції
-3. `generic/` — скидання стилів (`reset`, `box-sizing`)
-4. `elements/` — базові стилі HTML-тегів (`body`, `h1–h3`, `a`, `img`)
-5. `objects/` — структурні об’єкти (`.o-container`, `.o-grid`)
-6. `components/` — ізольовані БЕМ-блоки (`_header.scss`, `_menu.scss`, `_product-card.scss`, тощо)
-7. `utilities/` — допоміжні класи (`.u-visually-hidden`)
+- **`c-header`** — верхня панель та перший екран (Hero)
+  - `c-header__top`, `c-header__logo`, `c-header__actions`, `c-header__phone`, `c-header__burger`, `c-header__title`
+- **`c-menu`** — повноекранне навігаційне меню-оверлей (на чистому CSS)
+  - `c-menu__top`, `c-menu__close`, `c-menu__nav`, `c-menu__phone`, `c-menu__cta`
+- **`c-nav`** — список навігаційних посилань усередині меню
+  - `c-nav__list`, `c-nav__item`, `c-nav__link`
+- **`c-section`** — універсальна обгортка секції сторінки
+  - `c-section__title`, `c-section__content`
+- **`c-product-card`** — картка рекомендованого товару (`Phone (1)`, `Ear (2)`, `Ear (stick)`)
+  - `c-product-card__image`, `c-product-card__title`, `c-product-card__description`, `c-product-card__price`
+- **`c-category`** — блок категорії товарів (`All products`, `Audio`, `Accessories`) із двома фото
+  - `c-category__photos`, `c-category__photo`, `c-category__photo--wide`, `c-category__photo--square`, `c-category__title`
+- **`c-about`** — секція «About us» із повноширинним розділовим зображенням
+  - `c-about__banner`, `c-about__title`, `c-about__text`
+- **`c-contacts`** — секція «Contact us» (форма зворотного зв’язку + контактні дані)
+  - `c-contacts__form`, `c-contacts__info`, `c-contacts__label`, `c-contacts__value`
+- **`c-button`** — універсальна кнопка (`View all`, `Send`)
+  - `c-button--full`
+- **`c-field`** — універсальне поле форми (текстовий інпут і `textarea`)
+  - `c-field__input`, `c-field__input--textarea`

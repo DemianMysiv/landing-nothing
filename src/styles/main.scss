@@ -1,9 +1,7 @@
-﻿// 1. Settings (design tokens, variables, maps)
-@use 'settings';
-
-// 2. Tools (mixins, functions)
-// 3. Generic (reset, box-sizing)
-// 4. Elements (base HTML tags)
-// 5. Objects (container, modular grid)
-// 6. Components (BEM blocks)
-// 7. Utilities (helpers, visually-hidden)
+﻿@use '1-settings' as *;
+@use '2-tools' as *;
+@use '3-generic' as *;
+@use '4-elements' as *;
+@use '5-objects' as *;
+@use '6-components' as *;
+@use '7-utilities' as *;
