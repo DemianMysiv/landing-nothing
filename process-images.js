@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+﻿import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -16,10 +16,10 @@ async function processImages() {
     const files = fs.readdirSync(inputDir);
 
     for (const file of files) {
-      // ������ webp � ������ ������� �������, ��� �������� ��� ����������� -400 �� -800
+      // пїЅпїЅпїЅпїЅпїЅпїЅ webp пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ -400 пїЅпїЅ -800
       if (
         file.match(/\.(jpg|jpeg|png|webp)$/i) &&
-        !file.match(/-\d+\.(jpg|jpeg|png|webp|avif)$/i)
+        !file.match(/-\d{3,4}\.(jpg|jpeg|png|webp|avif)$/i)
       ) {
         const filePath = path.join(inputDir, file);
         const parsed = path.parse(file);
