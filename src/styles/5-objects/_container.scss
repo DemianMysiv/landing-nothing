@@ -8,11 +8,11 @@
   margin-inline: auto;
   padding-inline: map.get($grid-margin, 'mobile');
 
-  @include respond-to('tablet') {
+  @include mq('tablet') {
     padding-inline: map.get($grid-margin, 'tablet');
   }
 
-  @include respond-to('desktop') {
+  @include mq('desktop') {
     padding-inline: map.get($grid-margin, 'desktop');
   }
 }

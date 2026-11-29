@@ -1,7 +1,7 @@
 ﻿@use 'sass:map';
 @use '../1-settings' as *;
 
-@mixin respond-to($bp) {
+@mixin mq($bp) {
   $min-width: map.get($breakpoints, $bp);
 
   @if $min-width {

@@ -1,0 +1,36 @@
+﻿@use 'sass:map';
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.o-grid {
+  --grid-columns: #{map.get($grid-columns, 'mobile')};
+  --grid-gutter: #{map.get($grid-gutter, 'mobile')};
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  column-gap: var(--grid-gutter);
+
+  @include mq('tablet') {
+    --grid-columns: #{map.get($grid-columns, 'tablet')};
+    --grid-gutter: #{map.get($grid-gutter, 'tablet')};
+  }
+
+  @include mq('desktop') {
+    --grid-columns: #{map.get($grid-columns, 'desktop')};
+    --grid-gutter: #{map.get($grid-gutter, 'desktop')};
+  }
+
+  &--debug {
+    --debug-col-width: calc(
+      (100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)
+    );
+
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 12%) 0,
+      rgb(255 0 0 / 12%) var(--debug-col-width),
+      transparent var(--debug-col-width),
+      transparent calc(var(--debug-col-width) + var(--grid-gutter))
+    );
+  }
+}
