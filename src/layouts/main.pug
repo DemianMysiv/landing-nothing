@@ -1,4 +1,4 @@
-include ../data/index.pug
+﻿include ../data/index.pug
 include ../mixins/index.pug
 
 doctype html
@@ -6,20 +6,14 @@ html(lang="en")
   head
     block meta
       meta(charset="UTF-8")
-      meta(name="viewport" content="width=device-width, initial-scale=1.0")
+      meta(name="viewport", content="width=device-width, initial-scale=1.0")
     block title
-      title Keepsake - Digital & Branding Agency
+      title Nothing — Bring joy back to the everyday
     block styles
-      link(rel="preconnect" href="https://fonts.googleapis.com")
-      link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
-      link(href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@300;400;700&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet")
-  body#top
+      include ../includes/fonts.pug
+  body
     include ../components/header.pug
     main
       block content
-    include ../components/footer.pug
-    a.back-to-top(href="#top" aria-label="Back to top")
-      svg(viewBox="0 0 24 24" width="20" height="20" fill="#fff")
-        path(d="M12 4l-8 8h6v8h4v-8h6z")
     block scripts
-      script(type="module" src="/main.js")
+      script(type="module", src="/main.js")

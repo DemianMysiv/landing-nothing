@@ -1,0 +1,61 @@
+﻿input.c-menu-toggle.u-visually-hidden#menu-toggle(
+  type="checkbox",
+  aria-label="Toggle navigation menu"
+)
+
+header.c-header#top
+  .c-header__bg
+    +picture('hero-bg', 'Nothing Phone (1) held in hand', 'c-header__bg-img', '100vw', 'eager')
+
+  .o-container.c-header__content
+    .c-header__top
+      a.c-header__logo(href="#top", aria-label="Nothing Home")
+        img.c-header__logo-img(
+          src="/src/assets/images/logo.png",
+          alt="Nothing",
+          width="172",
+          height="24"
+        )
+
+      .c-header__actions
+        a.c-header__phone(href="tel:+12345555555", aria-label="Call +1 234 555-55-55")
+          span.c-header__phone-number +1 234 555-55-55
+          +icon('phone', 'c-header__icon')
+
+        label.c-header__burger(for="menu-toggle", aria-label="Open menu")
+          +icon('burger', 'c-header__icon c-header__icon--default')
+          +icon('burger-hover', 'c-header__icon c-header__icon--hover')
+
+    h1.c-header__title
+      | Bring joy back
+      br
+      | to the everyday
+
+aside.c-menu(aria-label="Site navigation")
+  .o-container.c-menu__content
+    .c-menu__top
+      a.c-menu__logo(href="#top", aria-label="Nothing Home")
+        img.c-menu__logo-img(
+          src="/src/assets/images/logo.png",
+          alt="Nothing",
+          width="172",
+          height="24"
+        )
+
+      label.c-menu__close(for="menu-toggle", aria-label="Close menu")
+        +icon('close', 'c-menu__close-icon')
+
+    nav.c-nav.c-menu__nav(aria-label="Main navigation")
+      ul.c-nav__list
+        li.c-nav__item
+          a.c-nav__link(href="#recommended") Products
+        li.c-nav__item
+          a.c-nav__link(href="#categories") Store
+        li.c-nav__item
+          a.c-nav__link(href="#about") About us
+        li.c-nav__item
+          a.c-nav__link(href="#contacts") Contact us
+
+    .c-menu__contacts
+      a.c-menu__phone(href="tel:+12345555555") +1 234 5555-55-55
+      a.c-menu__cta(href="tel:+12345555555") Call to order

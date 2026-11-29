@@ -1,12 +1,21 @@
-mixin picture(name, ext, alt, isLazy = true)
+﻿mixin picture(name, alt, imgClass, sizes = '(min-width: 1260px) 1020px, (min-width: 744px) 600px, 100vw', loading = 'lazy', ext = 'jpg')
   picture
-    source(type="image/avif" srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w` sizes="(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw")
-    source(type="image/webp" srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w` sizes="(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw")
-    img.work-card__img(
-      src=`/src/assets/images/${name}-800.${ext}`
-      alt=alt
-      width="800"
-      height="632"
-      loading=isLazy ? "lazy" : "eager"
+    source(
+      type="image/avif",
+      srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w`,
+      sizes=sizes
+    )
+    source(
+      type="image/webp",
+      srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w`,
+      sizes=sizes
+    )
+    img(
+      class=imgClass,
+      src=`/src/assets/images/${name}.${ext}`,
+      srcset=`/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w`,
+      sizes=sizes,
+      alt=alt,
+      loading=loading,
       decoding="async"
-    )&attributes(attributes)
+    )
