@@ -1,0 +1,69 @@
+﻿@use 'sass:map';
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-about {
+  padding-bottom: 48px;
+
+  @include mq('tablet') {
+    padding-bottom: 60px;
+  }
+
+  &__banner {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 48px;
+    overflow: hidden;
+
+    @include mq('tablet') {
+      height: 400px;
+      margin-bottom: 56px;
+    }
+
+    @include mq('desktop') {
+      height: 460px;
+    }
+  }
+
+  &__banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__title {
+    grid-column: span 2;
+    font-size: map.get($font-sizes, 'h2-mobile');
+    line-height: 1;
+    margin-bottom: 24px;
+
+    @include mq('tablet') {
+      grid-column: 1 / 4;
+      font-size: map.get($font-sizes, 'h2-tablet');
+      margin-bottom: 0;
+    }
+
+    @include mq('desktop') {
+      grid-column: 1 / 6;
+      font-size: map.get($font-sizes, 'h2-desktop');
+    }
+  }
+
+  &__text {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: map.get($font-sizes, 'base');
+    line-height: 1.4;
+
+    @include mq('tablet') {
+      grid-column: 4 / 7;
+    }
+
+    @include mq('desktop') {
+      grid-column: 7 / 13;
+    }
+  }
+}

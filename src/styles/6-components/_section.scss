@@ -1,0 +1,26 @@
+﻿@use 'sass:map';
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-section {
+  padding-block: 48px;
+
+  @include mq('tablet') {
+    padding-block: 60px;
+  }
+
+  &__title {
+    font-size: map.get($font-sizes, 'h2-mobile');
+    line-height: 1;
+    margin-bottom: 48px;
+
+    @include mq('tablet') {
+      font-size: map.get($font-sizes, 'h2-tablet');
+      margin-bottom: 56px;
+    }
+
+    @include mq('desktop') {
+      font-size: map.get($font-sizes, 'h2-desktop');
+    }
+  }
+}

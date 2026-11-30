@@ -1,0 +1,44 @@
+﻿@use 'sass:map';
+@use '../1-settings' as *;
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding-inline: 48px;
+  font-family: var(--font-heading);
+  font-size: map.get($font-sizes, 'base');
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--color-text-inverse);
+  background-color: var(--color-btn-bg);
+  border: 2px solid var(--color-btn-bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+
+  &--full {
+    width: 100%;
+  }
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-btn-bg-hover);
+    border-color: var(--color-btn-border-hover);
+  }
+
+  &:active {
+    color: var(--color-text-inverse);
+    background-color: var(--color-btn-bg-pressed);
+    border-color: var(--color-btn-bg-pressed);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 4px;
+  }
+}
