@@ -1,4 +1,4 @@
-﻿extends ../layouts/main.pug
+extends ../layouts/main.pug
 
 block content
   section.c-section.c-recommended#recommended
@@ -33,7 +33,7 @@ block content
 
   section.c-about#about
     .c-about__banner
-      +picture('about-banner', 'Nothing hardware texture close-up', 'c-about__banner-img', '100vw')
+      +picture('about-banner', 'Nothing hardware texture close-up', 'c-about__banner-img', '100vw', 'lazy', 'jpg', true)
     .o-container
       .o-grid
         h2.c-about__title About us
@@ -98,3 +98,4 @@ block content
               | suite 700
               br
               | Minneapolis, MN 55401
+

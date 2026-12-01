@@ -1,4 +1,4 @@
-﻿# Nothing — Adaptive Landing Page (Lab 10)
+# Nothing — Adaptive Landing Page (Lab 10)
 
 Фінальний проєкт з курсу веб-розробки (Варіант 2 — **Nothing**).
 Стек: **Vite**, **Pug**, **SCSS**, **PostCSS (Autoprefixer)**, **Sharp**, **Prettier**, **Stylelint**, **Husky**.
@@ -6,18 +6,18 @@
 
 ## Модульна сітка (Figma `v2 Nothing`)
 
-| Версія | Ширина фрейму | Колонки | Ширина колонки | Gutter | Margin (поля) | Контент |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Mobile | 320px | 2 | 130px | 20px | 20px | 280px |
-| Tablet | 744px | 6 | 80px | 24px | 72px | 600px |
-| Desktop | 1260px (max) | 12 | 63px | 24px | 120px | 1020px |
+| Версія  | Ширина фрейму | Колонки | Ширина колонки | Gutter | Margin (поля) | Контент |
+| :------ | :-----------: | :-----: | :------------: | :----: | :-----------: | :-----: |
+| Mobile  |     320px     |    2    |     130px      |  20px  |     20px      |  280px  |
+| Tablet  |     744px     |    6    |      80px      |  24px  |     72px      |  600px  |
+| Desktop | 1260px (max)  |   12    |      63px      |  24px  |     120px     | 1020px  |
 
 ## Архітектура стилів (BEM + ITCSS)
 
 ### Структура `src/styles/`
 
 1. `1-settings/` — дизайн-токени (SCSS-змінні, map-и брейкпоінтів і кольорів, CSS custom properties `:root`). Не генерує зайвого CSS.
-2. `2-tools/` — SCSS-міксини (`respond-to`) та функції.
+2. `2-tools/` — SCSS-міксини (`mq`) та функції.
 3. `3-generic/` — базове скидання стилів (`reset`, `box-sizing`).
 4. `4-elements/` — стилізація голих HTML-тегів (`html`, `h1–h4`, `a`, `img`) без класів.
 5. `5-objects/` — структурні об’єкти без візуального оформлення (`.o-container`, `.o-grid`).
@@ -27,11 +27,13 @@
 ### Правила іменування
 
 Використовується **BEM** у поєднанні з **ITCSS-префіксами**:
+
 - `o-` — об’єкти сітки та структури (`.o-container`, `.o-grid`);
 - `c-` — компоненти (`.c-product-card`, `.c-product-card__title`, `.c-button--full`);
 - `u-` — утиліти (`.u-visually-hidden`).
 
 Обмеження (контролюються через `.stylelintrc.json`):
+
 - заборонено `id` у селекторах (`selector-max-id: 0`);
 - максимальна вкладеність — 3 рівні (`max-nesting-depth: 3`);
 - заборонено `!important` скрізь, окрім `src/styles/7-utilities/`;

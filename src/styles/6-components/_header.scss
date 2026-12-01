@@ -1,4 +1,4 @@
-﻿@use 'sass:map';
+@use 'sass:map';
 @use '../1-settings' as *;
 @use '../2-tools' as *;
 
@@ -125,6 +125,11 @@
       width: 32px;
       height: 32px;
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-primary);
+      outline-offset: 4px;
+    }
   }
 
   &__icon {
@@ -144,11 +149,13 @@
     }
   }
 
-  &__burger:hover &__icon--default {
+  &__burger:hover &__icon--default,
+  &__burger:focus-visible &__icon--default {
     opacity: 0;
   }
 
-  &__burger:hover &__icon--hover {
+  &__burger:hover &__icon--hover,
+  &__burger:focus-visible &__icon--hover {
     opacity: 1;
   }
 
@@ -165,9 +172,4 @@
       font-size: map.get($font-sizes, 'h1-desktop');
     }
   }
-}
-
-.c-menu-toggle:focus-visible ~ .c-header .c-header__burger {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 4px;
 }

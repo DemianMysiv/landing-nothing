@@ -1,4 +1,4 @@
-﻿@use 'sass:map';
+@use 'sass:map';
 @use '../1-settings' as *;
 @use '../2-tools' as *;
 
@@ -14,6 +14,12 @@
   transition:
     transform var(--transition-base),
     opacity var(--transition-base);
+
+  &:target {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
 
   &__content {
     min-height: 100%;
@@ -34,6 +40,16 @@
 
     @include mq('tablet') {
       margin-bottom: 56px;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-primary);
+      outline-offset: 4px;
     }
   }
 
@@ -58,6 +74,11 @@
     @include mq('tablet') {
       width: 32px;
       height: 32px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-primary);
+      outline-offset: 4px;
     }
   }
 
@@ -110,10 +131,4 @@
       outline-offset: 4px;
     }
   }
-}
-
-.c-menu-toggle:checked ~ .c-menu {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(0);
 }
