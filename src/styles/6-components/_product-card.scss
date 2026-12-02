@@ -1,4 +1,4 @@
-﻿@use 'sass:map';
+@use 'sass:map';
 @use '../1-settings' as *;
 @use '../2-tools' as *;
 
@@ -35,6 +35,10 @@
     line-height: 1.4;
     margin-bottom: 12px;
     flex-grow: 1;
+
+    @include mq('desktop') {
+      letter-spacing: -0.015em;
+    }
   }
 
   &__price {

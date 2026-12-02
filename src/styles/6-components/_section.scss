@@ -1,12 +1,12 @@
-﻿@use 'sass:map';
+@use 'sass:map';
 @use '../1-settings' as *;
 @use '../2-tools' as *;
 
 .c-section {
-  padding-block: 48px;
+  padding-block: 64px 26px;
 
   @include mq('tablet') {
-    padding-block: 60px;
+    padding-block: 120px 0;
   }
 
   &__title {
