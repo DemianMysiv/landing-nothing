@@ -1,0 +1,27 @@
+@use '../2-tools' as *;
+
+.c-categories {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: 40px;
+
+    @include mq('tablet') {
+      gap: 56px;
+      margin-bottom: 56px;
+    }
+  }
+
+  &__action {
+    grid-column: span 2;
+
+    @include mq('tablet') {
+      grid-column: span 6;
+    }
+
+    @include mq('desktop') {
+      grid-column: span 4;
+    }
+  }
+}

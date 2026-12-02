@@ -11,6 +11,7 @@ html(lang="en")
         name="description",
         content="Nothing — London-based tech company crafting intuitive, flawlessly connected products to bring joy back to the everyday."
       )
+      link(rel="icon", type="image/svg+xml", href="/src/assets/icons/favicon.svg")
     block title
       title Nothing — Bring joy back to the everyday
     block styles
@@ -19,5 +20,6 @@ html(lang="en")
     include ../components/header.pug
     main
       block content
+    include ../components/footer.pug
     block scripts
       script(type="module", src="/main.js")

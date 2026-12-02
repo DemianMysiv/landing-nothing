@@ -1,7 +1,24 @@
-mixin picture(name, alt, imgClass, sizes = '(min-width: 1260px) 1020px, (min-width: 744px) 600px, 100vw', loading = 'lazy', ext = 'jpg', hasLarge = false)
-  - const avifSrcset = `/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.avif 1600w` : '')
-  - const webpSrcset = `/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.webp 1600w` : '')
-  - const jpgSrcset = `/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.jpg 1600w` : '')
+mixin picture(name, alt, imgClass, sizes = '(min-width: 1260px) 1020px, (min-width: 744px) 600px, 100vw', loading = 'lazy', ext = 'jpg', hasLarge = false, width = null, height = null, fetchpriority = null)
+  -
+    const defaultDims = {
+      'hero-bg': [2520, 1440],
+      'about-banner': [2520, 920],
+      'product-phone-1': [648, 648],
+      'product-ear-2': [648, 648],
+      'product-ear-stick': [648, 648],
+      'category-products-1': [1344, 648],
+      'category-products-2': [648, 648],
+      'category-audio-1': [648, 648],
+      'category-audio-2': [1344, 648],
+      'category-accessories-1': [1344, 648],
+      'category-accessories-2': [648, 648]
+    };
+    const dims = defaultDims[name] || [];
+    const imgW = width || dims[0];
+    const imgH = height || dims[1];
+    const avifSrcset = `/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.avif 1600w` : '');
+    const webpSrcset = `/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.webp 1600w` : '');
+    const jpgSrcset = `/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w` + (hasLarge ? `, /src/assets/images/${name}-1600.jpg 1600w` : '');
   picture
     source(type="image/avif", srcset=avifSrcset, sizes=sizes)
     source(type="image/webp", srcset=webpSrcset, sizes=sizes)
@@ -10,7 +27,10 @@ mixin picture(name, alt, imgClass, sizes = '(min-width: 1260px) 1020px, (min-wid
       src=`/src/assets/images/${name}.${ext}`,
       srcset=jpgSrcset,
       sizes=sizes,
+      width=imgW,
+      height=imgH,
       alt=alt,
       loading=loading,
+      fetchpriority=fetchpriority,
       decoding="async"
     )

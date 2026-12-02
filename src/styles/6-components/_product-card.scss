@@ -15,6 +15,7 @@
 
   &__image {
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     transition: transform var(--transition-base);
@@ -46,27 +47,5 @@
     font-size: map.get($font-sizes, 'base');
     font-weight: 700;
     line-height: 1.4;
-  }
-}
-
-.c-recommended {
-  &__list {
-    row-gap: 40px;
-
-    @include mq('tablet') {
-      row-gap: 56px;
-    }
-  }
-
-  &__item {
-    grid-column: span 2;
-
-    @include mq('tablet') {
-      grid-column: span 6;
-    }
-
-    @include mq('desktop') {
-      grid-column: span 4;
-    }
   }
 }
